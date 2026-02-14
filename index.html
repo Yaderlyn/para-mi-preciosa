@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti, Preciosa</title>
+
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 40px;
+        font-size: 36px;
+        color: #b30059;
+        font-weight: 700;
+        text-shadow: 0 0 8px rgba(255,255,255,0.7);
+    }
+
+    /* -------------------------
+       OSO CSS
+    --------------------------*/
+    .oso {
+        position: absolute;
+        bottom: 0;
+        left: -300px;
+        width: 200px;
+        height: 220px;
+        animation: caminar 4s ease-out forwards;
+    }
+
+    @keyframes caminar {
+        0% { left: -300px; }
+        100% { left: 50%; transform: translateX(-50%); }
+    }
+
+    .cuerpo {
+        width: 200px;
+        height: 200px;
+        background: #8b5e3c;
+        border-radius: 100px;
+        position: relative;
+        margin: 0 auto;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .oreja {
+        width: 60px;
+        height: 60px;
+        background: #8b5e3c;
+        border-radius: 50%;
+        position: absolute;
+        top: -20px;
+    }
+
+    .oreja.izq { left: 10px; }
+    .oreja.der { right: 10px; }
+
+    .cara {
+        width: 140px;
+        height: 140px;
+        background: #a97a50;
+        border-radius: 50%;
+        position: absolute;
+        top: 30px;
+        left: 30px;
+    }
+
+    .ojo {
+        width: 20px;
+        height: 20px;
+        background: black;
+        border-radius: 50%;
+        position: absolute;
+        top: 50px;
+        animation: parpadeo 3s infinite;
+    }
+
+    @keyframes parpadeo {
+        0%, 90% { transform: scaleY(1); }
+        95% { transform: scaleY(0.1); }
+        100% { transform: scaleY(1); }
+    }
+
+    .ojo.izq { left: 40px; }
+    .ojo.der { right: 40px; }
+
+    .nariz {
+        width: 30px;
+        height: 20px;
+        background: black;
+        border-radius: 50%;
+        position: absolute;
+        top: 80px;
+        left: 55px;
+    }
+
+    .brazo {
+        width: 60px;
+        height: 80px;
+        background: #8b5e3c;
+        border-radius: 40px;
+        position: absolute;
+        top: 90px;
+        animation: moverBrazos 2s infinite ease-in-out;
+    }
+
+    @keyframes moverBrazos {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(10deg); }
+    }
+
+    .brazo.izq { left: -10px; }
+    .brazo.der { right: -10px; }
+
+    /* -------------------------
+       SOBRE DELICADO
+    --------------------------*/
+    .sobre {
+        width: 300px;
+        height: 160px;
+        margin: 260px auto 0;
+        position: relative;
+        opacity: 0;
+        animation: aparecerSobre 1.5s ease forwards;
+        animation-delay: 4s;
+        z-index: 1;
+    }
+
+    @keyframes aparecerSobre {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sobre-base {
+        width: 100%;
+        height: 100%;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.15);
+        position: absolute;
+        z-index: 1;
+    }
+
+    .tapa {
+        width: 100%;
+        height: 80px;
+        background: #ffc2d1;
+        position: absolute;
+        top: 0;
+        border-radius: 12px 12px 0 0;
+        transform-origin: top;
+        animation: abrirTapa 2s ease forwards;
+        animation-delay: 5s;
+        z-index: 0; /* ← YA NO TAPA LA CARTA */
+    }
+
+    @keyframes abrirTapa {
+        from { transform: rotateX(0deg); }
+        to { transform: rotateX(180deg); }
+    }
+
+    /* -------------------------
+       CARTA VISIBLE Y ELEGANTE
+    --------------------------*/
+    .carta {
+        width: 90%;
+        margin: 0 auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        position: absolute;
+        top: 20px;
+        left: 5%;
+        opacity: 0;
+        animation: subirCarta 2s ease forwards;
+        animation-delay: 6s;box-shadow: 0 0 25px rgba(0,0,0,0.25);
+        z-index: 5; /* ← SIEMPRE ENCIMA DEL SOBRE */
+    }
+
+    @keyframes subirCarta {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(-60px); }
+    }
+
+    .carta h2 {
+        color: #b30059;
+        margin-bottom: 10px;
+        font-size: 24px;
+    }
+
+    .carta p {
+        font-size: 16px;
+        color: #444;
+        line-height: 1.5;
+    }
+
+    /* -------------------------
+       ROSAS CAYENDO
+    --------------------------*/
+    .rosa {
+        position: absolute;
+        top: -50px;
+        font-size: 32px;
+        animation: caer 6s linear infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes caer {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(120vh) rotate(360deg); }
+    }
+</style>
+
+</head>
+<body>
+
+<h1>Para ti, Preciosa 🌹</h1>
+
+<!-- OSO CSS -->
+<div class="oso">
+    <div class="cuerpo">
+        <div class="oreja izq"></div>
+        <div class="oreja der"></div>
+        <div class="cara">
+            <div class="ojo izq"></div>
+            <div class="ojo der"></div>
+            <div class="nariz"></div>
+        </div>
+        <div class="brazo izq"></div>
+        <div class="brazo der"></div>
+    </div>
+</div>
+
+<!-- SOBRE DELICADO -->
+<div class="sobre">
+    <div class="tapa"></div>
+    <div class="sobre-base"></div>
+</div>
+
+<!-- CARTA SIEMPRE ENCIMA -->
+<div class="carta">
+    <h2>Mi vida</h2>
+    <p>
+        Gracias por ser mi San Valentín, por tu cariño, tu ternura y amor.  
+        Eres preciosa, por dentro y por fuera, y este detalle es solo un reflejo.  
+        Te admiro, te pienso y te quiero más de lo que imaginas.
+    </p>
+    <p><strong>Con amor,<br>tu oso 🧸</strong></p>
+</div>
+
+<!-- ROSAS CAYENDO -->
+<div class="rosa" style="left:10%; animation-delay:0s;">🌹</div>
+<div class="rosa" style="left:30%; animation-delay:1s;">🌹</div>
+<div class="rosa" style="left:50%; animation-delay:2s;">🌹</div>
+<div class="rosa" style="left:70%; animation-delay:0.5s;">🌹</div>
+<div class="rosa" style="left:90%; animation-delay:1.5s;">🌹</div>
+
+</body>
+</html>
